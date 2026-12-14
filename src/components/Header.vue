@@ -52,6 +52,7 @@ header {
   padding: 15px 7%;
   background: #98472d;
   position: relative;
+  z-index: 10;
 }
 
 /* LOGOTYP */

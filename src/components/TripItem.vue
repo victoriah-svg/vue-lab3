@@ -37,6 +37,7 @@ article {
   position: relative;
   transition: 0.3s ease;
   margin: 20px auto;
+  z-index: 1;
 }
 
 /* Hover-effekt */
