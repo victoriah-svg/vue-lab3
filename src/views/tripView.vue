@@ -13,7 +13,8 @@
 
     <div>
       <h3>Lägg till resor</h3>
-      <AddTrip />
+      <!-- Lägger till formulär, lyssnar på emit-eventet refresh-trips och hämtar resorna på nytt -->
+      <AddTrip @refresh-trips="getTrips" />
     </div>
   </div>
 

@@ -45,6 +45,9 @@ const countryCode = ref("");
 //och error-array för felmeddelanden
 const error = ref([]);
 
+//definierar emit som kallar på funktion - kan tas emot i parentkomponenten
+const emits = defineEmits(["refreshTrips"]);
+
 //funktion som lägger till resa
 const addTrip = async () => {
   error.value = []; //tömmer error
@@ -90,6 +93,8 @@ const addTrip = async () => {
 
       //om response är okej
       if (res.ok) {
+        //kör den här funktionen om allt är ok
+        emits("refreshTrips");
         //rensa fält (måste göras manuellt eftersom ingen sidomladdning körs efter postat formulär)
         country.value = "";
         city.value = "";
