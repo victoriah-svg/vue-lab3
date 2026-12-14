@@ -53,9 +53,9 @@ const addTrip = async () => {
   error.value = []; //tömmer error
 
   //kolla att fält country ej tomt , finns ngt i variabeln country
-  if (country.value.length < 4) {
+  if (country.value.length < 3) {
     //pushar till error
-    error.value.push("Land måste vara minst 4 tecken");
+    error.value.push("Land måste vara minst 3 tecken");
   }
 
   //kolla att fält city ej tomt , finns ngt i variabeln city
@@ -65,7 +65,7 @@ const addTrip = async () => {
   }
 
   //kolla att fält landskod ej tomt
-  if (countryCode.value.length < 2 || Number.isInteger(countryCode.value)) {
+  if (countryCode.value.length < 1 || Number.isInteger(countryCode.value)) {
     error.value.push("Landskod måste vara siffra och minst 2 tecken");
   }
 

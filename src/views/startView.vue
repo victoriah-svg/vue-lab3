@@ -9,7 +9,7 @@
         Jag älskar att resa och på den här sidan kan du lägga till olika resmål
         som hanteras av ett API jag själv gjort med hjälp av ramverket Hapi. Det
         går att skapa en lista med både resmål du besökt men även de som du ej
-        besökt än.
+        besökt än. Det går även att ta bort resor från listan. Trevlig resa!
       </p>
       <button>
         <RouterLink to="/resor">Se och hantera din reslista</RouterLink>
