@@ -10,13 +10,21 @@
       :key="trip._id"
       @delete-trip="deleteTrip"
     />
+
+    <div>
+      <h3>Lägg till resor</h3>
+      <AddTrip />
+    </div>
   </div>
 
   <!--Tar emot emiten, eventet från child komponenten -->
 </template>
 
 <script setup>
+//TripItem komponent
 import TripItem from "@/components/TripItem.vue";
+//AddTrip-komponent
+import AddTrip from "@/components/AddTrip.vue";
 //för att kunna använda reaktiv-data och onMounted
 import { ref, onMounted } from "vue";
 
