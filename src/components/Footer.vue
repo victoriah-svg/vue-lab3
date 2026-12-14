@@ -17,6 +17,7 @@ footer {
   font-family: Arial, sans-serif;
   padding: 20px;
   text-align: center;
+  margin-top: 30px;
 }
 
 a {
