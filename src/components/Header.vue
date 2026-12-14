@@ -1,22 +1,40 @@
+<script setup>
+//Importerar RouterLink för att kunna använda denna för länkar i menyn
+import { RouterLink } from "vue-router";
+// importerar in - för reaktiv data eftersom triggar förändringar i gränssnittet beroende på värdet
+import { ref } from "vue";
+
+// Responsiv meny
+const menuOpen = ref(false); //reaktiva datan
+
+//funktion för att öppna och stänga hamburgermeny - anropas vid klick på menyknapp
+function toggleMenu() {
+  //ändrar värdet på menuOpen
+  menuOpen.value = !menuOpen.value;
+}
+</script>
+
 <template>
   <header>
     <RouterLink to="/" class="logo">
       <h1>Rese-lista</h1>
     </RouterLink>
-    <button
-      class="menu-toggle"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="nav-menu"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <span class="menu-label">Menu</span>
-
-    <nav id="mainnav" class="main-nav">
+    <div class="menu-container">
+      <span class="menu-label">Menu</span>
+      <!--händelselyssnare på klick - anropar funktion som ändrar värdet på menuOpen-->
+      <button
+        class="menu-toggle"
+        aria-label="Open menu"
+        @click="toggleMenu"
+        :aria-expanded="menuOpen"
+        :aria-label="menuOpen ? 'Stäng meny' : 'Öppna meny'"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <nav id="mainnav" class="main-nav" :class="{ open: menuOpen }">
       <ul>
         <li><RouterLink to="/">Startsida</RouterLink></li>
         <li><RouterLink to="/resor">Resor</RouterLink></li>
@@ -25,11 +43,6 @@
     </nav>
   </header>
 </template>
-
-<script setup>
-//Importerar RouterLink för att kunna använda denna för länkar i menyn
-import { RouterLink } from "vue-router";
-</script>
 
 <style scoped>
 header {
@@ -106,5 +119,60 @@ a:hover {
   color: #263f3b;
   padding: 10px;
   border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-top: 0;
+  }
+
+  .menu-label {
+    display: block;
+  }
+
+  header {
+    padding: 18px 6%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    background: #fffaf3;
+    top: 100%;
+    left: 6%;
+    right: 6%;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  a {
+    color: #263f3b;
+    font-size: 15px;
+  }
+
+  .router-link-active:not(.logo) {
+    color: #98472d;
+    background-color: #f1e6d8;
+  }
 }
 </style>
