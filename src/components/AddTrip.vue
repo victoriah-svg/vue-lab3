@@ -1,7 +1,7 @@
 <template>
   <!--prevent är inbyggt , kör preventdefault, sidan laddas inte om när form postas, vad ska hända? 
     vi kallar funktionen addTodo när formuläret submittas-->
-  <form @submit.prevent="addTodo">
+  <form @submit.prevent="addTrip">
     <label for="addtodo">Lägg till land</label>
     <br />
     <input type="text" name="addtodo" id="addtodo" v-model="country" />
@@ -9,14 +9,24 @@
     <label for="addcity">Lägg till stad</label>
     <input type="text" name="addcity" id="addcity" v-model="city" />
     <br />
-    <label for="addcity">Har du besökt staden?</label>
-    <input type="text" name="addvisited" id="addvisited" v-model="visited" />
-    <br />
+    <label for="visited">Har du besökt staden?</label>
+    <select id="visited" v-model="visited">
+      <option :value="true">Ja</option>
+      <option :value="false">Nej</option>
+    </select>
     <label for="addcode">Landskod</label>
-    <input type="text" name="addcode" id="addcode" v-model="visited" />
+    <input type="text" name="addcode" id="addcode" v-model="countryCode" />
     <br />
     <input type="submit" value="lägg till" />
   </form>
+  <!--använder v-if if-sats som kollar om error = true (tom array om false)
+  kallas conditional rendering-->
+  <div class="error" v-if="error.length">
+    <!--Skriver ut meddelanden så länge som det finns-->
+    <p v-for="(message, index) in error" :key="index">
+      {{ message }}
+    </p>
+  </div>
 </template>
 
 <script setup>
@@ -29,11 +39,38 @@ const country = ref("");
 // inputfältet stad
 const city = ref("");
 // inputfältet visited
-const visited = ref("");
+const visited = ref(true);
 // inputfältet landskod
 const countryCode = ref("");
-//och error för felmeddelanden
-const error = ref("");
+//och error-array för felmeddelanden
+const error = ref([]);
+
+//funktion som lägger till resa
+const addTrip = async () => {
+  error.value = []; //tömmer error
+
+  //kolla att fält country ej tomt , finns ngt i variabeln country
+  if (country.value.length < 4) {
+    //pushar till error
+    error.value.push("Du måste skriva in mist 4 tecken");
+  }
+
+  //kolla att fält city ej tomt , finns ngt i variabeln city
+  if (city.value.length < 4) {
+    //pushar till error
+    error.value.push("Du måste skriva in mist 4 tecken");
+  }
+
+  //kolla att fält landskod ej tomt
+  if (countryCode.value.length < 2 || Number.isInteger(countryCode.value)) {
+    error.value.push("Landskod måste vara siffra och minst 2 tecken");
+  }
+
+  //Om allt korrekt ifyllt
+  if (error.value.length === 0) {
+    console.log("Arrayen är tom!");
+  }
+};
 </script>
 
 <style scoped>
@@ -95,6 +132,30 @@ form input[type="submit"] {
 /* Hover på knappen */
 form input[type="submit"]:hover {
   background-color: #263f3b;
+}
+
+/* Select-meny */
+form select {
+  padding: 12px;
+  border: 1px solid #d6c3b2;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #263f3b;
+  font-size: 15px;
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* När användaren klickar på select */
+form select:focus {
+  border-color: #98472d;
+  box-shadow: 0 0 0 3px rgba(152, 71, 45, 0.12);
+}
+
+/* Hover */
+form select:hover {
+  border-color: #98472d;
 }
 
 /* Mobilanpassning */
