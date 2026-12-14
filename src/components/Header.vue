@@ -1,6 +1,8 @@
 <template>
   <header>
-    <h1 class="logo">Rese-lista</h1>
+    <RouterLink to="/" class="logo">
+      <h1>Rese-lista</h1>
+    </RouterLink>
     <button
       class="menu-toggle"
       aria-label="Open menu"
@@ -25,6 +27,7 @@
 </template>
 
 <script setup>
+//Importerar RouterLink för att kunna använda denna för länkar i menyn
 import { RouterLink } from "vue-router";
 </script>
 
@@ -40,7 +43,7 @@ header {
 
 /* LOGOTYP */
 
-.logo {
+h1 {
   display: block;
   object-fit: contain;
   color: #fffaf3;
@@ -98,7 +101,7 @@ a:hover {
 }
 
 /* Aktiv länk */
-.router-link-active {
+.router-link-active:not(.logo) {
   background-color: #d9ece7;
   color: #263f3b;
   padding: 10px;
