@@ -1,38 +1,33 @@
-# vue-lab3
+# Rese-lista
 
-This template should help get you started developing with Vue 3 in Vite.
+## Om projektet
+Rese-lista är en webbapplikation byggd med Vue 3 där användaren kan lägga till och hålla koll på länder och städer som den vill besöka eller redan har besökt.
 
-## Recommended IDE Setup
+## Funktioner
+- Lägga till resmål genom att ange land, stad, besökt eller ej och landskod.
+- Ta bort resor från listan.
+- Navigera mellan olika vyer med Vue Router.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Installation
 
-## Recommended Browser Setup
+1. Klona projektet.
+2. Installera beroenden:
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+  
+   npm install
+  
 
-## Customize configuration
+3. Starta utvecklingsservern:
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+   
+   npm run dev
+ 
 
-## Project Setup
+## Tekniker
+- Vue.js
+- JavaScript
+- HTML och CSS
+- Vue Router
 
-```sh
-npm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+## Publicerad webbplats 
