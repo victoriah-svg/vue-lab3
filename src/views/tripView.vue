@@ -2,9 +2,17 @@
   <div class="page-content">
     <h2>Resor</h2>
     <!--loopar igenom arrayen så länge som det finns index (trips är namn på arrayen)-->
-    <!--skickar varje objekt i arrayen som en trip till child-komponenten-->
-    <TripItem v-for="trip in trips" :trip="trip" :key="trip._id" />
+    <!--skickar varje objekt i arrayen som en trip till child-komponenten och tar emot eventet deleteTrip från 
+    childkomponenten och anropar delete-funktion-->
+    <TripItem
+      v-for="trip in trips"
+      :trip="trip"
+      :key="trip._id"
+      @delete-trip="deleteTrip"
+    />
   </div>
+
+  <!--Tar emot emiten, eventet från child komponenten -->
 </template>
 
 <script setup>
@@ -25,6 +33,7 @@ onMounted(() => {
 //Hämta alla resor från api
 const getTrips = async () => {
   try {
+    //hämtar alla resor
     const res = await fetch("https://lab2-2fullstack.onrender.com/trips");
 
     if (res.ok) {
@@ -33,6 +42,27 @@ const getTrips = async () => {
 
       trips.value = data; //behöver skriva value här i scripttaggen för här är det ett objekt
       //i template går det att komma åt med todo.todo i mustaschsyntaxen
+    }
+  } catch (error) {
+    console.log("There was an error" + error);
+  }
+};
+
+//funktion som anropas från child-komponenten vid klick på knapp
+//tar emot id från childkomponent
+const deleteTrip = async (id) => {
+  try {
+    //ta bort resa med specifikt id
+    const res = await fetch(
+      "https://lab2-2fullstack.onrender.com/trips/" + id,
+      {
+        method: "DELETE",
+      },
+    );
+
+    if (res.ok) {
+      //hämtar in listan på nytt
+      getTrips();
     }
   } catch (error) {
     console.log("There was an error" + error);

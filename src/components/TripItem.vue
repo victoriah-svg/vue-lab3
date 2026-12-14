@@ -5,7 +5,12 @@
     <p>{{ trip.city }}</p>
     <p>{{ trip.visited }}</p>
     <p>{{ trip.countrycode }}</p>
-    <i class="fa-solid fa-trash-can fa-xl"></i>
+    <!--Lägger till eventlyssnare som anropar emiten deleteTrip, skickar med id, tar 
+  emot id i funktion deleteTrip i parentkomponent-->
+    <i
+      class="fa-solid fa-trash-can fa-xl"
+      @click="$emit('deleteTrip', trip._id)"
+    ></i>
   </article>
 </template>
 
