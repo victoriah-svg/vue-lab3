@@ -2,9 +2,10 @@
   <article>
     <!--Skriver ut datan från objektet trip som skickats via props-->
     <p>{{ trip.country }}</p>
-    <p>{{ trip.city }}</p>
-    <p>{{ trip.visited }}</p>
-    <p>{{ trip.countrycode }}</p>
+    <p><span class="bold">Stad: </span>{{ trip.city }}</p>
+    <!--Använder ternary operator för att skriva ja om visited är tru och nej om den är false-->
+    <p><span class="bold">Besökt: </span>{{ trip.visited ? "Ja" : "Nej" }}</p>
+    <p><span class="bold">Landskod: </span>{{ trip.countrycode }}</p>
     <!--Lägger till eventlyssnare som anropar emiten deleteTrip, skickar med id, tar 
   emot id i funktion deleteTrip i parentkomponent-->
     <i
@@ -35,7 +36,7 @@ article {
   max-width: 300px;
   position: relative;
   transition: 0.3s ease;
-  margin-top: 20px;
+  margin: 20px auto;
 }
 
 /* Hover-effekt */
@@ -72,5 +73,9 @@ article i {
 article i:hover {
   color: #c45d43;
   transform: scale(1.1);
+}
+
+.bold {
+  font-weight: bold;
 }
 </style>

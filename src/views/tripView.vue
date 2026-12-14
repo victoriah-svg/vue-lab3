@@ -80,7 +80,8 @@ const deleteTrip = async (id) => {
 </script>
 
 <style scoped>
-h2 {
+h2,
+h3 {
   text-align: center;
   font-size: 2em;
 }
