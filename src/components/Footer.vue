@@ -20,6 +20,11 @@ footer {
   margin-top: 30px;
 }
 
+footer p {
+  max-width: none;
+  margin: 0 auto;
+}
+
 a {
   text-decoration: none;
   color: #fffaf3;
