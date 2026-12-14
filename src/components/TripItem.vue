@@ -1,12 +1,19 @@
 <template>
   <article>
-    <p>Country: Cuba</p>
-    <p>City: Havanna</p>
-    <p>Visited: Yes</p>
-    <p>Country-code: 123</p>
+    <!--Skriver ut datan från objektet trip som skickats via props-->
+    <p>{{ trip.country }}</p>
+    <p>{{ trip.city }}</p>
+    <p>{{ trip.visited }}</p>
+    <p>{{ trip.countrycode }}</p>
   </article>
 </template>
 
-<script setup></script>
+<script setup>
+//definierar props
+const props = defineProps({
+  //tar emot varje objekt för sig
+  trip: Object,
+});
+</script>
 
 <style scoped></style>
