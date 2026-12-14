@@ -1,11 +1,11 @@
 <template>
-  <h2>Info om vue</h2>
+  <h1>Info om vue</h1>
 </template>
 
 <script setup></script>
 
 <style scoped>
-h2 {
+h1 {
   text-align: center;
   font-size: 2em;
 }
