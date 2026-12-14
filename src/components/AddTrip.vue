@@ -52,13 +52,13 @@ const addTrip = async () => {
   //kolla att fält country ej tomt , finns ngt i variabeln country
   if (country.value.length < 4) {
     //pushar till error
-    error.value.push("Du måste skriva in mist 4 tecken");
+    error.value.push("Land måste vara minst 4 tecken");
   }
 
   //kolla att fält city ej tomt , finns ngt i variabeln city
   if (city.value.length < 4) {
     //pushar till error
-    error.value.push("Du måste skriva in mist 4 tecken");
+    error.value.push("Stad måste vara minst 4 tecken");
   }
 
   //kolla att fält landskod ej tomt
@@ -69,6 +69,36 @@ const addTrip = async () => {
   //Om allt korrekt ifyllt
   if (error.value.length === 0) {
     console.log("Arrayen är tom!");
+
+    //skapar objekt för body i anrop
+    const data = {
+      country: country.value,
+      city: city.value,
+      countrycode: countryCode.value,
+      visited: visited.value,
+    };
+
+    //gör anrop för att lägga till resa
+    try {
+      const res = await fetch("https://lab2-2fullstack.onrender.com/trips", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      //om response är okej
+      if (res.ok) {
+        //rensa fält (måste göras manuellt eftersom ingen sidomladdning körs efter postat formulär)
+        country.value = "";
+        city.value = "";
+        countryCode.value = "";
+        visited.value = true;
+      }
+    } catch (error) {
+      console.log("There was an error: " + error);
+    }
   }
 };
 </script>
@@ -156,6 +186,21 @@ form select:focus {
 /* Hover */
 form select:hover {
   border-color: #98472d;
+}
+
+/* Felmeddelanden */
+.error {
+  color: #98472d;
+  background-color: #fffaf3;
+  border: 1px solid #98472d;
+  border-radius: 8px;
+  padding: 12px 20px;
+  max-width: 450px;
+  margin: 15px auto;
+}
+
+.error p {
+  margin: 5px 0;
 }
 
 /* Mobilanpassning */
